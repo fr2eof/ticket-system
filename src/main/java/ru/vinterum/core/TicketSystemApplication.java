@@ -1,13 +1,13 @@
-package startup.tisketsytem;
+package ru.vinterum.core;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TisketSytemApplication {
+public class TicketSystemApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(TisketSytemApplication.class, args);
+        SpringApplication.run(TicketSystemApplication.class, args);
     }
 
 }
