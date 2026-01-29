@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="003-create-ticket-messages-table" author="system">
+        <createTable tableName="ticket_messages">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="ticket_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="message" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="author_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="source" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="external_reference" type="VARCHAR(255)"/>
+            <column name="metadata" type="jsonb"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="ticket_messages"
+                baseColumnNames="ticket_id"
+                constraintName="fk_ticket_messages_ticket"
+                referencedTableName="tickets"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="ticket_messages"
+                baseColumnNames="author_id"
+                constraintName="fk_ticket_messages_author"
+                referencedTableName="users"
+                referencedColumnNames="id"/>
+
+        <createIndex indexName="idx_ticket_messages_ticket" tableName="ticket_messages">
+            <column name="ticket_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_ticket_messages_author" tableName="ticket_messages">
+            <column name="author_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_ticket_messages_external_reference" tableName="ticket_messages">
+            <column name="external_reference"/>
+        </createIndex>
+
+        <createIndex indexName="idx_ticket_messages_created_at" tableName="ticket_messages">
+            <column name="created_at"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

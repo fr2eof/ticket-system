@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="005-create-mentor-course-access-table" author="system">
+        <createTable tableName="mentor_course_access">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="mentor_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="course_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="granted_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="granted_by_id" type="UUID"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="mentor_course_access"
+                baseColumnNames="mentor_id"
+                constraintName="fk_mentor_course_access_mentor"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="mentor_course_access"
+                baseColumnNames="granted_by_id"
+                constraintName="fk_mentor_course_access_granted_by"
+                referencedTableName="users"
+                referencedColumnNames="id"/>
+
+        <createIndex indexName="idx_mentor_course_access_mentor" tableName="mentor_course_access">
+            <column name="mentor_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_mentor_course_access_course" tableName="mentor_course_access">
+            <column name="course_id"/>
+        </createIndex>
+
+        <addUniqueConstraint
+                tableName="mentor_course_access"
+                constraintName="uk_mentor_course_access"
+                columnNames="mentor_id, course_id"/>
+    </changeSet>
+
+</databaseChangeLog>
